@@ -1,36 +1,47 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Sliding Doors
 
-## Getting Started
+Simulate your decision futures. Paste a decision you're facing — the app extracts your choice branches, simulates your most probable life at **1 month / 1 year / 5 years** for each branch (grounded in base rates, not vibes), stages a **debate between your future selves**, and delivers a **calibrated verdict** with regret risk, reversibility, and concrete de-risking steps.
 
-First, run the development server:
+## How it works
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+```
+decision text
+   └─► /api/clarify     extract branches + clarifying questions
+   └─► /api/simulate    one call per branch (parallel) → 3 horizon snapshots each
+   └─► /api/debate      5-year selves argue across branches
+   └─► /api/synthesize  calibrated scores + verdict
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+- **Stack**: Next.js (App Router, TypeScript, Tailwind 4)
+- **LLM**: Gemini 2.5 Flash by default (free tier), pluggable OpenAI-compatible fallback
+- **Storage**: localStorage only — no accounts, no database, no stored user data
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Run locally
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+```bash
+npm install
+copy .env.example .env.local   # then paste your free key from https://aistudio.google.com/apikey
+npm run dev
+```
 
-## Learn More
+Open http://localhost:3000.
 
-To learn more about Next.js, take a look at the following resources:
+## Deploy (free)
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+1. Push this repo to GitHub.
+2. Import it at https://vercel.com/new (free Hobby plan).
+3. Add `GEMINI_API_KEY` under Project → Settings → Environment Variables.
+4. Deploy. Optionally attach a custom domain (~$12/yr).
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## Configuration
 
-## Deploy on Vercel
+| Variable | Required | Default | Notes |
+|---|---|---|---|
+| `GEMINI_API_KEY` | yes | — | free at aistudio.google.com/apikey |
+| `GEMINI_MODEL` | no | `gemini-2.5-flash` | any Gemini model id |
+| `LLM_PROVIDER` | no | `gemini` | set `openai` for OpenAI-compatible APIs |
+| `OPENAI_API_KEY` / `OPENAI_BASE_URL` / `OPENAI_MODEL` | no | — | used when `LLM_PROVIDER=openai` |
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+## Disclaimer
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Simulations are calibrated guesses, not prophecy. Big decisions deserve human counsel too.
