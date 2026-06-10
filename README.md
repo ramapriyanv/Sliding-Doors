@@ -42,6 +42,6 @@ Open http://localhost:3000.
 | `LLM_PROVIDER` | no | `gemini` | set `openai` for OpenAI-compatible APIs |
 | `OPENAI_API_KEY` / `OPENAI_BASE_URL` / `OPENAI_MODEL` | no | — | used when `LLM_PROVIDER=openai` |
 
-## Disclaimer
+## License
 
-Simulations are calibrated guesses, not prophecy. Big decisions deserve human counsel too.
+This project is licensed under the [MIT License](LICENSE).
